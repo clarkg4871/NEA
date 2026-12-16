@@ -13,6 +13,7 @@ namespace NEA
         string currentScreen;
         MainMenuScreen mainMenuScreen;
         GameScreen gameScreen;
+        EscapeMenuScreen escapeMenuScreen;
 
         public Game1()
         {
@@ -35,9 +36,10 @@ namespace NEA
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-            currentScreen = "mainMenuScreen";
+            currentScreen = "escapeMenuScreen";
             mainMenuScreen = new MainMenuScreen(Content.Load<Texture2D>("play_button"), Content.Load<Texture2D>("exit_button"));
             gameScreen = new GameScreen(Content);
+            escapeMenuScreen = new EscapeMenuScreen(Content.Load<Texture2D>("resume_button"), Content.Load<Texture2D>("exit_button"));
         }
 
         protected override void Update(GameTime gameTime)
@@ -58,6 +60,10 @@ namespace NEA
                 case "gameScreen":
                     gameScreen.Update();
                     break;
+
+                case "escapeMenuScreen":
+                    escapeMenuScreen.Update();
+                    break;
             }
 
             base.Update(gameTime);
@@ -76,6 +82,10 @@ namespace NEA
                 case "gameScreen":
                     gameScreen.Draw(_spriteBatch);
                     break;
+
+                case "escapeMenuScreen":
+                    escapeMenuScreen.Draw(_spriteBatch);
+                    break;
             }
 
             base.Draw(gameTime);
@@ -85,14 +95,31 @@ namespace NEA
         {
             if (mouseState.LeftButton == ButtonState.Pressed)
             {
-                if (mainMenuScreen.playButton.IsClicked(mouseState))
+                switch (currentScreen)
                 {
-                    currentScreen = "gameScreen";
-                }
+                    case "mainMenuScreen":
+                        if (mainMenuScreen.playButton.IsClicked(mouseState))
+                        {
+                            currentScreen = "gameScreen";
+                        }
 
-                if (mainMenuScreen.exitButton.IsClicked(mouseState))
-                {
-                    Exit();
+                        if (mainMenuScreen.exitButton.IsClicked(mouseState))
+                        {
+                            Exit();
+                        }
+                        break;
+
+                    case "escapeMenuScreen":
+                        if (escapeMenuScreen.resumeButton.IsClicked(mouseState))
+                        {
+                            currentScreen = "gameScreen";
+                        }
+
+                        if (escapeMenuScreen.exitButton.IsClicked(mouseState))
+                        {
+                            Exit();
+                        }
+                        break;
                 }
             }
         }
