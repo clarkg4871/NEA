@@ -11,8 +11,8 @@ namespace NEA
 {
     public class MainMenuScreen
     {
-        Button playButton;
-        Button exitButton;
+        public Button playButton;
+        public Button exitButton;
 
         public MainMenuScreen(Texture2D playButtonTexture, Texture2D exitButtonTexture)
         {
@@ -20,16 +20,9 @@ namespace NEA
             exitButton = new Button(exitButtonTexture, new Vector2(750, 565));
         }
 
-        public void Update(MouseState mouseState)
+        public void Update()
         {
-            if (playButton.IsClicked(mouseState))
-            {
-                ;
-            }
-            if (exitButton.IsClicked(mouseState))
-            {
-                ;
-            }
+
         }
 
         public void Draw(SpriteBatch _spriteBatch)

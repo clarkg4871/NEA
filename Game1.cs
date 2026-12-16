@@ -43,7 +43,9 @@ namespace NEA
                 Exit();
             }
 
-            mainMenuScreen.Update(Mouse.GetState());
+            CheckButtons(Mouse.GetState());
+
+            mainMenuScreen.Update();
 
             base.Update(gameTime);
         }
@@ -55,6 +57,19 @@ namespace NEA
             mainMenuScreen.Draw(_spriteBatch);
 
             base.Draw(gameTime);
+        }
+
+        void CheckButtons(MouseState mouseState)
+        {
+            if (mainMenuScreen.playButton.IsClicked(mouseState))
+            {
+                ;
+            }
+
+            if (mainMenuScreen.exitButton.IsClicked(mouseState))
+            {
+                Exit();
+            }
         }
     }
 }
