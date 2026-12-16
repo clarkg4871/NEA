@@ -10,7 +10,9 @@ namespace NEA
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
 
+        string currentScreen;
         MainMenuScreen mainMenuScreen;
+        GameScreen gameScreen;
 
         public Game1()
         {
@@ -33,7 +35,9 @@ namespace NEA
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
+            currentScreen = "mainMenuScreen";
             mainMenuScreen = new MainMenuScreen(Content.Load<Texture2D>("play_button"), Content.Load<Texture2D>("exit_button"));
+            gameScreen = new GameScreen(Content);
         }
 
         protected override void Update(GameTime gameTime)
@@ -45,7 +49,16 @@ namespace NEA
 
             CheckButtons(Mouse.GetState());
 
-            mainMenuScreen.Update();
+            switch (currentScreen)
+            {
+                case "mainMenuScreen":
+                    mainMenuScreen.Update();
+                    break;
+
+                case "gameScreen":
+                    gameScreen.Update();
+                    break;
+            }
 
             base.Update(gameTime);
         }
@@ -54,7 +67,16 @@ namespace NEA
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
-            mainMenuScreen.Draw(_spriteBatch);
+            switch (currentScreen)
+            {
+                case "mainMenuScreen":
+                    mainMenuScreen.Draw(_spriteBatch);
+                    break;
+
+                case "gameScreen":
+                    gameScreen.Draw(_spriteBatch);
+                    break;
+            }
 
             base.Draw(gameTime);
         }
@@ -63,7 +85,7 @@ namespace NEA
         {
             if (mainMenuScreen.playButton.IsClicked(mouseState))
             {
-                ;
+                currentScreen = "gameScreen";
             }
 
             if (mainMenuScreen.exitButton.IsClicked(mouseState))
