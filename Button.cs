@@ -24,14 +24,7 @@ namespace NEA
 
         public bool IsClicked(MouseState mouseState)
         {
-            if (mouseState.LeftButton == ButtonState.Pressed)
-            {
-                if (rect.Contains(mouseState.Position))
-                {
-                    return true;
-                }
-            }
-            return false;
+            return rect.Contains(mouseState.Position);
         }
 
         // Draws the button on the screen

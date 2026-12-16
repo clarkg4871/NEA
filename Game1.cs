@@ -83,14 +83,17 @@ namespace NEA
 
         void CheckButtons(MouseState mouseState)
         {
-            if (mainMenuScreen.playButton.IsClicked(mouseState))
+            if (mouseState.LeftButton == ButtonState.Pressed)
             {
-                currentScreen = "gameScreen";
-            }
+                if (mainMenuScreen.playButton.IsClicked(mouseState))
+                {
+                    currentScreen = "gameScreen";
+                }
 
-            if (mainMenuScreen.exitButton.IsClicked(mouseState))
-            {
-                Exit();
+                if (mainMenuScreen.exitButton.IsClicked(mouseState))
+                {
+                    Exit();
+                }
             }
         }
     }
