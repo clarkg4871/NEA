@@ -12,7 +12,25 @@ namespace NEA
 {
     public class GameScreen
     {
-        Texture2D playerTexture;
+        class Player
+        {
+            Texture2D texture;
+            Rectangle rect;
+
+            public Player(Texture2D _texture)
+            {
+                texture = _texture;
+                rect = new Rectangle(0, 0, texture.Width, texture.Height);
+            }
+
+            public void Draw(SpriteBatch _spriteBatch)
+            {
+                _spriteBatch.Draw(texture, rect, Color.White);
+            }
+        }
+
+        Player player;
+        
         Texture2D bulletTexture;
         Texture2D handgunTexture;
         Texture2D katanaTexture;
@@ -24,7 +42,7 @@ namespace NEA
 
         public GameScreen(ContentManager Content)
         {
-            playerTexture = Content.Load<Texture2D>("clippy_logo");
+            player = new Player(Content.Load<Texture2D>("clippy_logo"));
             bulletTexture = Content.Load<Texture2D>("1062ml-Clear-glass-Mayo-jar-with-gold-lid-");
             handgunTexture = Content.Load<Texture2D>("handgun_texture");
             katanaTexture = Content.Load<Texture2D>("katana_texture");
@@ -43,7 +61,11 @@ namespace NEA
 
         public void Draw(SpriteBatch _spriteBatch)
         {
+            _spriteBatch.Begin();
+            
 
+
+            _spriteBatch.End();
         }
     }
 }

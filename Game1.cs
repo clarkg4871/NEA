@@ -93,7 +93,6 @@ namespace NEA
 
         void CheckButtons(MouseState mouseState, KeyboardState keyboardState)
         {
-
             switch (currentScreen)
             {
                 case "mainMenuScreen":
