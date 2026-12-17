@@ -36,7 +36,7 @@ namespace NEA
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-            currentScreen = "escapeMenuScreen";
+            currentScreen = "mainMenuScreen";
             mainMenuScreen = new MainMenuScreen(Content.Load<Texture2D>("play_button"), Content.Load<Texture2D>("exit_button"));
             gameScreen = new GameScreen(Content);
             escapeMenuScreen = new EscapeMenuScreen(Content.Load<Texture2D>("resume_button"), Content.Load<Texture2D>("exit_button"));
@@ -44,12 +44,12 @@ namespace NEA
 
         protected override void Update(GameTime gameTime)
         {
-            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed)
             {
                 Exit();
             }
 
-            CheckButtons(Mouse.GetState());
+            CheckButtons(Mouse.GetState(), Keyboard.GetState());
 
             switch (currentScreen)
             {
@@ -91,25 +91,36 @@ namespace NEA
             base.Draw(gameTime);
         }
 
-        void CheckButtons(MouseState mouseState)
+        void CheckButtons(MouseState mouseState, KeyboardState keyboardState)
         {
-            if (mouseState.LeftButton == ButtonState.Pressed)
+
+            switch (currentScreen)
             {
-                switch (currentScreen)
-                {
-                    case "mainMenuScreen":
+                case "mainMenuScreen":
+                    if (mouseState.LeftButton == ButtonState.Pressed)
+                    {
+
                         if (mainMenuScreen.playButton.IsClicked(mouseState))
                         {
                             currentScreen = "gameScreen";
                         }
-
                         if (mainMenuScreen.exitButton.IsClicked(mouseState))
                         {
                             Exit();
                         }
-                        break;
+                    }
+                    break;
 
-                    case "escapeMenuScreen":
+                case "gameScreen":
+                    if (keyboardState.IsKeyDown(Keys.Escape))
+                    {
+                        currentScreen = "escapeMenuScreen";
+                    }
+                    break;
+
+                case "escapeMenuScreen":
+                    if (mouseState.LeftButton == ButtonState.Pressed)
+                    {
                         if (escapeMenuScreen.resumeButton.IsClicked(mouseState))
                         {
                             currentScreen = "gameScreen";
@@ -119,8 +130,8 @@ namespace NEA
                         {
                             Exit();
                         }
-                        break;
-                }
+                    }
+                    break;
             }
         }
     }
