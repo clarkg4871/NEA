@@ -58,7 +58,7 @@ namespace NEA
                     break;
 
                 case "gameScreen":
-                    gameScreen.Update();
+                    gameScreen.Update(Keyboard.GetState());
                     break;
 
                 case "escapeMenuScreen":
